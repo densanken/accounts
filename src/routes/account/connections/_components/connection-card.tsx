@@ -73,7 +73,7 @@ const AccountRow = ({
         {badge && (
           <span
             className={cn(
-              "rounded-full border px-2 py-0.5 font-medium text-xs",
+              "rounded-full border px-2 py-0.5 text-xs font-medium",
               badge.className
             )}
           >
@@ -88,7 +88,7 @@ const AccountRow = ({
         />
       </div>
       {disabledReason && (
-        <p className="text-muted-foreground text-xs">{disabledReason}</p>
+        <p className="text-xs text-muted-foreground">{disabledReason}</p>
       )}
     </div>
   );
@@ -126,13 +126,13 @@ export const ConnectionCard = ({
         {providerLabel(provider)}
       </h2>
       {allDenied && (
-        <p role="alert" className="text-destructive text-xs">
+        <p role="alert" className="text-xs text-destructive">
           現在サーバーメンバーのDiscordアカウントがないため、ログインできない可能性があります。サーバーに参加してから再度ログインしてください。
         </p>
       )}
       {accounts.length === 0 ? (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-dashed p-3">
-          <span className="text-muted-foreground text-sm">未接続</span>
+          <span className="text-sm text-muted-foreground">未接続</span>
           <ConnectForm idpOrigin={idpOrigin} provider={provider} />
         </div>
       ) : (

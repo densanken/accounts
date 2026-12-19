@@ -18,7 +18,7 @@ export const meta: Route.MetaFunction = ({ matches }) => {
 
 const Profile = () => (
   <div className="flex flex-col gap-6">
-    <h1 className="font-semibold text-xl">プロフィール</h1>
+    <h1 className="text-xl font-semibold">プロフィール</h1>
     <ProfileForm />
   </div>
 );

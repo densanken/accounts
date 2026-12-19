@@ -29,7 +29,7 @@ import { AvatarSelector, fieldLabelClassName } from "./avatar-selector";
 const ErrorAlert = ({ children }: { children: React.ReactNode }) => (
   <div
     role="alert"
-    className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-destructive text-sm"
+    className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"
   >
     {children}
   </div>
@@ -103,7 +103,7 @@ const ProfileLayout = ({
         <NameTag
           aria-hidden={nameHidden}
           className={cn(
-            "min-w-0 truncate font-semibold text-2xl",
+            "min-w-0 truncate text-2xl font-semibold",
             !name && "text-muted-foreground"
           )}
         >
@@ -135,7 +135,7 @@ const ProfileView = ({
     name={profile.name ?? ""}
     actions={
       <>
-        <span role="status" className="text-muted-foreground text-sm">
+        <span role="status" className="text-sm text-muted-foreground">
           {showSaved && "保存しました"}
         </span>
         <Button

@@ -36,7 +36,7 @@ const navItems = [
 ];
 
 const AppTitle = () => (
-  <span className="flex items-center gap-2 font-semibold text-sm">
+  <span className="flex items-center gap-2 text-sm font-semibold">
     <UserRoundCog className="size-5" />
     CCS Account
   </span>
@@ -63,7 +63,7 @@ const AuthErrorBanner = () => {
   return (
     <div
       role="alert"
-      className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-destructive text-sm"
+      className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"
     >
       {authErrorMessages[error] ?? "ログインに失敗しました"}
     </div>
@@ -77,7 +77,7 @@ const LoginScreen = () => {
   return (
     <div className="grid min-h-svh grid-rows-[1fr_auto_2fr] justify-items-center p-6">
       <main className="row-start-2 flex w-full max-w-sm flex-col items-center gap-6 text-center">
-        <h1 className="flex items-center gap-2 font-bold text-2xl">
+        <h1 className="flex items-center gap-2 text-2xl font-bold">
           <UserRoundCog className="size-7" />
           CCS Account
         </h1>
