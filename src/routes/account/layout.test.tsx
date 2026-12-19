@@ -3,6 +3,8 @@ import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 import AccountLayout from "./layout";
 
+const ChildRoute = () => <p>child content</p>;
+
 describe("AccountLayout", () => {
   it("renders nav, the theme toggle, and the matched child route when authenticated", () => {
     const Stub = createRoutesStub([
@@ -11,7 +13,7 @@ describe("AccountLayout", () => {
         path: "/",
         loader: () => ({ theme: "system", authenticated: true }),
         Component: AccountLayout,
-        children: [{ index: true, Component: () => <p>child content</p> }],
+        children: [{ index: true, Component: ChildRoute }],
       },
     ]);
 
@@ -46,7 +48,7 @@ describe("AccountLayout", () => {
         path: "/",
         loader: () => ({ authenticated: false }),
         Component: AccountLayout,
-        children: [{ index: true, Component: () => <p>child content</p> }],
+        children: [{ index: true, Component: ChildRoute }],
       },
     ]);
 

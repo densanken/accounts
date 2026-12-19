@@ -62,6 +62,18 @@ const stubFetch = ({
   return fetchMock;
 };
 
+// Exposes the current URL's query string so tests can check the
+// link-result cleanup without reaching into router internals.
+const ConnectionsRoute = () => {
+  const [searchParams] = useSearchParams();
+  return (
+    <>
+      <div data-testid="search-params">{searchParams.toString()}</div>
+      <ConnectionsList />
+    </>
+  );
+};
+
 const renderConnectionsList = ({
   initialEntries = ["/connections"],
   queryClient = new QueryClient({
@@ -79,17 +91,7 @@ const renderConnectionsList = ({
       children: [
         {
           path: "connections",
-          Component: () => {
-            // Exposes the current URL's query string so tests can check the
-            // link-result cleanup without reaching into router internals.
-            const [searchParams] = useSearchParams();
-            return (
-              <QueryClientProvider client={queryClient}>
-                <div data-testid="search-params">{searchParams.toString()}</div>
-                <ConnectionsList />
-              </QueryClientProvider>
-            );
-          },
+          Component: ConnectionsRoute,
         },
       ],
     },
@@ -97,10 +99,12 @@ const renderConnectionsList = ({
 
   return {
     ...render(
-      <Stub
-        initialEntries={initialEntries}
-        hydrationData={{ loaderData: { root: { idpOrigin: IDP_ORIGIN } } }}
-      />
+      <QueryClientProvider client={queryClient}>
+        <Stub
+          initialEntries={initialEntries}
+          hydrationData={{ loaderData: { root: { idpOrigin: IDP_ORIGIN } } }}
+        />
+      </QueryClientProvider>
     ),
     queryClient,
   };

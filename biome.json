@@ -20,11 +20,8 @@
     "rules": {
       "preset": "recommended",
       "nursery": {
-        "useSortedClasses": {
-          "level": "warn",
-          "options": {
-            "attributes": ["className"]
-          }
+        "useTailwindSortedClasses": {
+          "level": "warn"
         }
       }
     },
@@ -53,5 +50,9 @@
         "organizeImports": "on"
       }
     }
+  },
+  "tailwind": {
+    "attributes": ["class", "className"],
+    "stylesheet": "./src/app.css"
   }
 }

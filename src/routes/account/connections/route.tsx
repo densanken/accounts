@@ -5,7 +5,7 @@ export const meta = () => [{ title: pageTitle("外部アカウント連携") }];
 
 const Connections = () => (
   <div className="flex flex-col gap-6">
-    <h1 className="font-semibold text-xl">外部アカウント連携</h1>
+    <h1 className="text-xl font-semibold">外部アカウント連携</h1>
     <ConnectionsList />
   </div>
 );

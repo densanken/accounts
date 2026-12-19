@@ -101,7 +101,7 @@ export const UnlinkDialog = ({
           className="rounded-lg border p-3"
         />
         {mutation.isError && !isAlreadyUnlinked(mutation.error) && (
-          <p role="alert" className="text-destructive text-sm">
+          <p role="alert" className="text-sm text-destructive">
             {unlinkErrorMessage(mutation.error)}
           </p>
         )}

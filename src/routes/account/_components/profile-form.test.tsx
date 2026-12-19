@@ -91,20 +91,18 @@ const renderProfileForm = () => {
       id: "root",
       path: "/",
       loader: () => ({ idpOrigin: IDP_ORIGIN }),
-      Component: () => (
-        <QueryClientProvider client={queryClient}>
-          <ProfileForm />
-        </QueryClientProvider>
-      ),
+      Component: ProfileForm,
     },
   ]);
 
   return {
     ...render(
-      <Stub
-        initialEntries={["/"]}
-        hydrationData={{ loaderData: { root: { idpOrigin: IDP_ORIGIN } } }}
-      />
+      <QueryClientProvider client={queryClient}>
+        <Stub
+          initialEntries={["/"]}
+          hydrationData={{ loaderData: { root: { idpOrigin: IDP_ORIGIN } } }}
+        />
+      </QueryClientProvider>
     ),
     queryClient,
   };
